@@ -23,3 +23,11 @@ let top_n_frequency n map =
   |> List.sort( fun (_, a) (_, b) -> compare b a)
   |> take n
 
+  let bottom_n_frequency n map =
+  StringMap.bindings map
+  |> List.sort( fun (_, a) (_, b) -> compare a b)
+  |> take n
+
+let product_of_ids list = 
+      List.fold_left(fun total (id, _) -> total * int_of_string id) 1 list
+      |> Int.to_string
